@@ -6,7 +6,7 @@ padding = { x = 6, y = 6 }
 dynamic_padding = true
 opacity = 1.0
 blur = false
-startup_mode = "Windowed"
+startup_mode = "Fullscreen"
 title = "Terminal"
 dynamic_title = false
 
