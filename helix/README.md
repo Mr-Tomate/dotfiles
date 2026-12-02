@@ -20,7 +20,7 @@ This setup includes:
 - autosave and auto-format
 - LSP hints, diagnostics, signature help, and completion
 - battery-included Deno setup (`deno-lsp` + `deno fmt`) for TypeScript and JavaScript
-- language setup for Go, Rust, Python, PHP (Phpactor), Ruby, TypeScript/JavaScript/JSX/TSX, HTML/CSS/SCSS, JSON, and Lua
+- language setup for Go, Rust, Python, PHP (Phpactor), Ruby, TypeScript/JavaScript/JSX/TSX, HTML/CSS/SCSS, JSON, Lua, Clojure, Java, Kotlin, Zig, Elixir, and Bash
 - practical keybindings for daily editing
 
 ---
@@ -174,6 +174,12 @@ The Catppuccin variants inherit from `catppuccin_mocha` and keep the same dark b
 | CSS / SCSS | `vscode-css-language-server`, `tailwindcss-ls` | `deno fmt` | style linting and utility completion |
 | JSON | `vscode-json-language-server` | `deno fmt` | schema validation and auto-format |
 | Lua | `lua-language-server` | `stylua` | simple and reliable setup |
+| Clojure | `clojure-lsp` | `clojure-lsp` (`cljfmt`) | full LSP support with diagnostics, refactoring, and formatting |
+| Java | `jdtls` | `google-java-format` | Eclipse JDTLS with Lombok and Google Java Style |
+| Kotlin | `kotlin-language-server` | `ktlint` | diagnostics, autocompletion, and ktlint formatting |
+| Zig | `zls` | `zig fmt` | native Zig Language Server and built-in formatter |
+| Elixir | `elixir-ls` | `mix format` | full OTP / Elixir language server and project formatting |
+| Bash / Shell | `bash-language-server` | `shfmt` | shell script autocompletion, linting, and POSIX/bash formatting |
 
 ---
 
@@ -232,6 +238,45 @@ The Catppuccin variants inherit from `catppuccin_mocha` and keep the same dark b
 
 - `lua-language-server` enabled
 - `stylua -` used as formatter
+
+### Clojure
+
+- `clojure-lsp` configured as primary language server
+- formatting via `cljfmt` built into `clojure-lsp`
+- auto-format on save enabled
+- managed and installed via `mise` (`github:clojure-lsp/clojure-lsp`)
+
+### Java
+
+- `jdtls` (Eclipse JDT Language Server) configured with Lombok support
+- formatting via `google-java-format` on save
+- runtime Java 21 managed via `mise`
+
+### Kotlin
+
+- `kotlin-language-server` configured as primary language server
+- formatting via `ktlint --stdin -` on save
+- installed and managed via `mise` (`github:fwcd/kotlin-language-server`, `ktlint`, `kotlin`)
+
+### Zig
+
+- `zls` (Zig Language Server) configured
+- formatting via `zig fmt --stdin` on save
+- installed and managed via `mise` (`zig`, `zls`)
+
+### Elixir
+
+- `elixir-ls` configured as primary language server
+- formatting via `mix format -` on save
+- runtime Elixir and `elixir-ls` managed via `mise`
+
+### Bash / Shell
+
+- `bash-language-server` (`bash-language-server start`) enabled
+- formatting via `shfmt -i 2 -ci` on save
+- installed and managed via `mise` (`npm:bash-language-server`, `shfmt`)
+
+
 
 ---
 

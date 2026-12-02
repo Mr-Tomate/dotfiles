@@ -23,8 +23,11 @@ formatter = { command = "rustfmt" }
 language-servers = ["rust-analyzer"]
 
 [language-server.rust-analyzer.config]
-cargo = { allFeatures = true }
-check = { command = "clippy" }
+check = { command = "clippy", allTargets = true }
+cargo = { allFeatures = true, buildScripts = { enable = true }, loadOutDirsFromCheck = true }
+procMacro = { enable = true, attributes = { enable = true } }
+diagnostics = { enable = true, experimental = { enable = true } }
+completion = { autoimport = { enable = true }, postfix = { enable = true }, callable = { snippets = "fill_arguments" } }
 inlayHints = { bindingModeHints = { enable = true }, closingBraceHints = { enable = true, minLines = 10 }, closureReturnTypeHints = { enable = "with_block" }, discriminantHints = { enable = "fieldless" }, lifetimeElisionHints = { enable = "skip_trivial", useParameterNames = true }, reborrowHints = { enable = "always" }, renderColons = true, typeHints = { enable = true, hideClosureInitialization = false, hideNamedConstructor = false } }
 
 # -----------------------------------------------------------------------------
@@ -164,9 +167,15 @@ language-servers = ["vscode-css-language-server", "tailwindcss-ls"]
 command = "vscode-json-language-server"
 args = ["--stdio"]
 
-[language-server.vscode-json-language-server.config]
-provideFormatter = false
-json = { validate = { enable = true } }
+[language-server.vscode-json-language-server.config.json]
+validate = { enable = true }
+schemaDownload = { enable = true }
+schemas = [
+  { fileMatch = ["package.json"], url = "https://json.schemastore.org/package.json" },
+  { fileMatch = ["tsconfig*.json"], url = "https://json.schemastore.org/tsconfig.json" },
+  { fileMatch = [".eslintrc.json", ".eslintrc"], url = "https://json.schemastore.org/eslintrc.json" },
+  { fileMatch = [".prettierrc", ".prettierrc.json"], url = "https://json.schemastore.org/prettierrc.json" },
+]
 
 [[language]]
 name = "json"
@@ -174,8 +183,145 @@ auto-format = true
 formatter = { command = "deno", args = ["fmt", "-"] }
 language-servers = ["vscode-json-language-server"]
 
+[language-server.yaml-language-server]
+command = "yaml-language-server"
+args = ["--stdio"]
+
+[language-server.yaml-language-server.config.yaml]
+format = { enable = true }
+validate = true
+schemaStore = { enable = true, url = "https://www.schemastore.org/api/json/catalog.json" }
+schemas = { "https://json.schemastore.org/github-workflow.json" = ".github/workflows/*.{yml,yaml}", "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json" = "docker-compose*.{yml,yaml}", "https://raw.githubusercontent.com/sqls-server/sqls/master/schema.json" = ["*.sqls/config.{yml,yaml}", ".sqls/config.{yml,yaml}", "*sqls/config.{yml,yaml}", ".sqls.{yml,yaml}"] }
+
+[[language]]
+name = "yaml"
+auto-format = true
+formatter = { command = "deno", args = ["fmt", "--ext", "yaml", "-"] }
+language-servers = ["yaml-language-server"]
+
 [[language]]
 name = "lua"
 auto-format = true
 formatter = { command = "stylua", args = ["-"] }
 language-servers = ["lua-language-server"]
+
+# -----------------------------------------------------------------------------
+# Clojure
+# -----------------------------------------------------------------------------
+[language-server.clojure-lsp]
+command = "clojure-lsp"
+
+[[language]]
+name = "clojure"
+auto-format = true
+language-servers = ["clojure-lsp"]
+
+# -----------------------------------------------------------------------------
+# Java
+# -----------------------------------------------------------------------------
+[language-server.jdtls]
+command = "jdtls"
+
+[[language]]
+name = "java"
+auto-format = true
+formatter = { command = "google-java-format", args = ["-"] }
+language-servers = ["jdtls"]
+
+# -----------------------------------------------------------------------------
+# Kotlin
+# -----------------------------------------------------------------------------
+[language-server.kotlin-language-server]
+command = "kotlin-language-server"
+
+[[language]]
+name = "kotlin"
+auto-format = true
+formatter = { command = "ktlint", args = ["--stdin", "-"] }
+language-servers = ["kotlin-language-server"]
+
+# -----------------------------------------------------------------------------
+# Zig
+# -----------------------------------------------------------------------------
+[language-server.zls]
+command = "zls"
+
+[[language]]
+name = "zig"
+auto-format = true
+formatter = { command = "zig", args = ["fmt", "--stdin"] }
+language-servers = ["zls"]
+
+# -----------------------------------------------------------------------------
+# Elixir
+# -----------------------------------------------------------------------------
+[language-server.elixir-ls]
+command = "elixir-ls"
+
+[[language]]
+name = "elixir"
+auto-format = true
+formatter = { command = "mix", args = ["format", "-"] }
+language-servers = ["elixir-ls"]
+
+# -----------------------------------------------------------------------------
+# Bash / Shell
+# -----------------------------------------------------------------------------
+[language-server.bash-language-server]
+command = "bash-language-server"
+args = ["start"]
+
+[[language]]
+name = "bash"
+auto-format = true
+formatter = { command = "shfmt", args = ["-i", "2", "-ci"] }
+language-servers = ["bash-language-server"]
+
+# -----------------------------------------------------------------------------
+# Gleam (BEAM Ecosystem)
+# -----------------------------------------------------------------------------
+[language-server.gleam]
+command = "gleam"
+args = ["lsp"]
+
+[[language]]
+name = "gleam"
+auto-format = true
+formatter = { command = "gleam", args = ["format", "--stdin"] }
+language-servers = ["gleam"]
+
+# -----------------------------------------------------------------------------
+# C# (.NET Ecosystem)
+# -----------------------------------------------------------------------------
+[language-server.csharp-ls]
+command = "csharp-ls"
+
+[[language]]
+name = "c-sharp"
+auto-format = true
+formatter = { command = "dotnet", args = ["format", "whitespace", "--include", "-"] }
+language-servers = ["csharp-ls"]
+
+# -----------------------------------------------------------------------------
+# Swift
+# -----------------------------------------------------------------------------
+[language-server.sourcekit-lsp]
+command = "sourcekit-lsp"
+
+[[language]]
+name = "swift"
+auto-format = true
+formatter = { command = "swift-format" }
+language-servers = ["sourcekit-lsp"]
+
+# -----------------------------------------------------------------------------
+# SQL
+# -----------------------------------------------------------------------------
+[language-server.sqls]
+command = "sqls"
+
+[[language]]
+name = "sql"
+auto-format = true
+language-servers = ["sqls"]
+

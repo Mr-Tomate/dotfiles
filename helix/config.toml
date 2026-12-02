@@ -13,7 +13,7 @@ preview-completion-insert = true
 completion-trigger-len = 1
 bufferline = "never"
 color-modes = false
-end-of-line-diagnostics = "disable"
+end-of-line-diagnostics = "hint"
 true-color = true
 
 [editor.statusline]
@@ -27,8 +27,8 @@ mode.select = "S"
 
 [editor.lsp]
 enable = true
-display-messages = false
-display-progress-messages = false
+display-messages = true
+display-progress-messages = true
 auto-signature-help = true
 display-inlay-hints = true
 snippets = true
@@ -55,7 +55,7 @@ space = "·"
 nbsp = "⍽"
 nnbsp = "␣"
 tab = "→"
-newline = "⏎"
+newline = "↵"
 tabpad = "·"
 
 [editor.indent-guides]
@@ -64,7 +64,7 @@ character = "▏"
 skip-levels = 1
 
 [editor.inline-diagnostics]
-cursor-line = "disable"
+cursor-line = "hint"
 other-lines = "disable"
 
 [keys.normal]
