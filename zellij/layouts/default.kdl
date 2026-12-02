@@ -1,15 +1,43 @@
 layout {
     default_tab_template {
-        pane size=1 borderless=true {
-            plugin location="tab-bar"
-        }
         children
-        pane size=2 borderless=true {
-            plugin location="status-bar"
-        }
-    }
+        pane size=1 borderless=true {
+            plugin location="file:~/.config/zellij/plugins/zjstatus.wasm" {
+                format_left   "{mode} #[fg=#4b5563,bold]│#[default] {tabs}"
+                format_center ""
+                format_right  "{session} "
+                format_space  ""
 
-    tab name="main" {
-        pane
+                border_enabled  "false"
+                border_char     "─"
+                border_format   "#[fg=#4b5563]{char}"
+                border_position "top"
+
+                // Indicators for locked / normal / other modes
+                // Tips & shortcuts are embedded directly into each mode!
+                mode_locked  "#[bg=#1a2c22,fg=#78dba9,bold] 󰌾 LOCKED #[default] #[fg=#8892b0,bold]Ctrl+g#[fg=#4b5563]:#[fg=#d7dce2]normal #[fg=#4b5563]• #[fg=#8892b0,bold]Alt+s#[fg=#4b5563]:#[fg=#d7dce2]scroll #[fg=#4b5563]• #[fg=#8892b0,bold]Alt+f#[fg=#4b5563]:#[fg=#d7dce2]float #[fg=#4b5563]• #[fg=#8892b0,bold]Alt+?#[fg=#4b5563]:#[fg=#d7dce2]help"
+                mode_normal  "#[bg=#42be65,fg=#0f1115,bold] 󰖯 NORMAL #[default] #[fg=#8892b0,bold]p#[fg=#4b5563]:#[fg=#d7dce2]pane #[fg=#8892b0,bold]t#[fg=#4b5563]:#[fg=#d7dce2]tab #[fg=#8892b0,bold]r#[fg=#4b5563]:#[fg=#d7dce2]resize #[fg=#8892b0,bold]s#[fg=#4b5563]:#[fg=#d7dce2]scroll #[fg=#8892b0,bold]o#[fg=#4b5563]:#[fg=#d7dce2]session #[fg=#8892b0,bold]?#[fg=#4b5563]:#[fg=#d7dce2]help #[fg=#8892b0,bold]Esc#[fg=#4b5563]:#[fg=#d7dce2]lock"
+                mode_pane    "#[bg=#5ea1ff,fg=#0f1115,bold] 󱂬 PANE #[default] #[fg=#8892b0,bold]h/j/k/l#[fg=#4b5563]:#[fg=#d7dce2]move #[fg=#8892b0,bold]d#[fg=#4b5563]:#[fg=#d7dce2]down #[fg=#8892b0,bold]r#[fg=#4b5563]:#[fg=#d7dce2]right #[fg=#8892b0,bold]f#[fg=#4b5563]:#[fg=#d7dce2]fullscreen #[fg=#8892b0,bold]x#[fg=#4b5563]:#[fg=#d7dce2]close #[fg=#8892b0,bold]Esc#[fg=#4b5563]:#[fg=#d7dce2]lock"
+                mode_tab     "#[bg=#f2cc60,fg=#0f1115,bold] 󰓩 TAB #[default] #[fg=#8892b0,bold]h/l#[fg=#4b5563]:#[fg=#d7dce2]prev/next #[fg=#8892b0,bold]n#[fg=#4b5563]:#[fg=#d7dce2]new #[fg=#8892b0,bold]1-9#[fg=#4b5563]:#[fg=#d7dce2]goto #[fg=#8892b0,bold]r#[fg=#4b5563]:#[fg=#d7dce2]rename #[fg=#8892b0,bold]x#[fg=#4b5563]:#[fg=#d7dce2]close #[fg=#8892b0,bold]Esc#[fg=#4b5563]:#[fg=#d7dce2]lock"
+                mode_resize  "#[bg=#c678dd,fg=#0f1115,bold] 󰩨 RESIZE #[default] #[fg=#8892b0,bold]h/j/k/l#[fg=#4b5563]:#[fg=#d7dce2]grow #[fg=#8892b0,bold]H/J/K/L#[fg=#4b5563]:#[fg=#d7dce2]shrink #[fg=#8892b0,bold]+/-#[fg=#4b5563]:#[fg=#d7dce2]size #[fg=#8892b0,bold]Esc#[fg=#4b5563]:#[fg=#d7dce2]lock"
+                mode_move    "#[bg=#39c5cf,fg=#0f1115,bold] 󰆾 MOVE #[default] #[fg=#8892b0,bold]h/j/k/l#[fg=#4b5563]:#[fg=#d7dce2]swap #[fg=#8892b0,bold]n/p#[fg=#4b5563]:#[fg=#d7dce2]next/prev #[fg=#8892b0,bold]Esc#[fg=#4b5563]:#[fg=#d7dce2]lock"
+                mode_scroll  "#[bg=#f0883e,fg=#0f1115,bold] 󰕭 SCROLL #[default] #[fg=#8892b0,bold]j/k#[fg=#4b5563]:#[fg=#d7dce2]up/down #[fg=#8892b0,bold]d/u#[fg=#4b5563]:#[fg=#d7dce2]half-page #[fg=#8892b0,bold]s#[fg=#4b5563]:#[fg=#d7dce2]search #[fg=#8892b0,bold]e#[fg=#4b5563]:#[fg=#d7dce2]edit #[fg=#8892b0,bold]Esc#[fg=#4b5563]:#[fg=#d7dce2]exit"
+                mode_session "#[bg=#ff7b72,fg=#0f1115,bold] 󰒋 SESSION #[default] #[fg=#8892b0,bold]w#[fg=#4b5563]:#[fg=#d7dce2]manager #[fg=#8892b0,bold]d#[fg=#4b5563]:#[fg=#d7dce2]detach #[fg=#8892b0,bold]?#[fg=#4b5563]:#[fg=#d7dce2]help #[fg=#8892b0,bold]Esc#[fg=#4b5563]:#[fg=#d7dce2]lock"
+
+                // Tabs styling with clear high-contrast colors
+                tab_normal              "#[fg=#9aa4af,bg=#16181d]  {index} {name}  #[default]"
+                tab_normal_fullscreen   "#[fg=#9aa4af,bg=#16181d]  {index} {name} 󰊓  #[default]"
+                tab_normal_sync         "#[fg=#9aa4af,bg=#16181d]  {index} {name} 󱍸  #[default]"
+
+                tab_active              "#[fg=#ffffff,bg=#232b38,bold]  {index} {name} #[fg=#42be65]● #[default]"
+                tab_active_fullscreen   "#[fg=#ffffff,bg=#232b38,bold]  {index} {name} 󰊓 #[fg=#42be65]● #[default]"
+                tab_active_sync         "#[fg=#ffffff,bg=#232b38,bold]  {index} {name} 󱍸 #[fg=#42be65]● #[default]"
+
+                tab_separator           " "
+
+                // Session name
+                session "#[fg=#78dba9,bold]󰒋 {name}#[default]"
+            }
+        }
     }
 }

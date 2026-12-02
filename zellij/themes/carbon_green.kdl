@@ -1,0 +1,15 @@
+themes {
+    carbon_green {
+        fg "#d7dce2"
+        bg "#0f1115"
+        black "#1a1d23"
+        red "#ff7b72"
+        green "#42be65"
+        yellow "#f2cc60"
+        blue "#5ea1ff"
+        magenta "#c678dd"
+        cyan "#39c5cf"
+        white "#f2f4f8"
+        orange "#f0883e"
+    }
+}

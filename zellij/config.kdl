@@ -1,8 +1,15 @@
 // Minimal Zellij setup aligned with Helix + Alacritty + Fish
 
-keybinds {
+keybinds clear-defaults=true {
     normal {
         bind "Ctrl g" "Esc" "Enter" { SwitchToMode "locked"; }
+        bind "?" {
+            LaunchOrFocusPlugin "file:~/.config/zellij/plugins/zellij_forgot.wasm" {
+                floating true
+                "LOAD_ZELLIJ_BINDINGS" "true"
+            }
+            SwitchToMode "locked";
+        }
         bind "p" { SwitchToMode "pane"; }
         bind "t" { SwitchToMode "tab"; }
         bind "r" { SwitchToMode "resize"; }
@@ -17,8 +24,14 @@ keybinds {
     }
     locked {
         bind "Ctrl g" { SwitchToMode "normal"; }
-        bind "Ctrl s" { SwitchToMode "scroll"; }
+        bind "Alt s" { SwitchToMode "scroll"; }
         bind "Alt f" { ToggleFloatingPanes; }
+        bind "Alt ?" "Alt /" {
+            LaunchOrFocusPlugin "file:~/.config/zellij/plugins/zellij_forgot.wasm" {
+                floating true
+                "LOAD_ZELLIJ_BINDINGS" "true"
+            }
+        }
     }
     pane {
         bind "h" "Left" { MoveFocus "Left"; }
@@ -120,6 +133,13 @@ keybinds {
         bind "Ctrl c" { SwitchToMode "locked"; }
     }
     session {
+        bind "?" {
+            LaunchOrFocusPlugin "file:~/.config/zellij/plugins/zellij_forgot.wasm" {
+                floating true
+                "LOAD_ZELLIJ_BINDINGS" "true"
+            }
+            SwitchToMode "locked"
+        }
         bind "w" {
             LaunchOrFocusPlugin "session-manager" {
                 floating true
@@ -172,26 +192,11 @@ plugins {
     welcome-screen location="zellij:session-manager" {
         welcome_screen true
     }
+    forgot location="file:~/.config/zellij/plugins/zellij_forgot.wasm"
 }
 
 load_plugins {
     zellij:link
-}
-
-themes {
-    carbon_green {
-        fg "#d7dce2"
-        bg "#0f1115"
-        black "#1a1d23"
-        red "#ff7b72"
-        green "#42be65"
-        yellow "#f2cc60"
-        blue "#5ea1ff"
-        magenta "#c678dd"
-        cyan "#39c5cf"
-        white "#f2f4f8"
-        orange "#f0883e"
-    }
 }
 
 ui {
@@ -205,7 +210,7 @@ default_mode "locked"
 default_shell "fish"
 default_layout "default"
 theme "carbon_green"
-simplified_ui true
+simplified_ui false
 pane_frames false
 pane_frame_style "none"
 mouse_mode true
@@ -214,9 +219,6 @@ copy_on_select false
 scroll_buffer_size 10000
 scrollback_editor "hx"
 auto_layout true
-// Accidental terminal closes are still recovered by attaching to the live
-// background session; serialization is off so *exited* sessions don't get
-// resurrected re-running old commands (ghost `hx .` context).
 session_serialization false
 pane_viewport_serialization false
 styled_underlines true
