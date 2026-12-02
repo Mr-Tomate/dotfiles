@@ -19,6 +19,9 @@ fish_add_path --move --path \
     "$HOME/.local/bin" \
     "$HOME/bin" \
     "$HOME/.cargo/bin" \
+    "$HOME/go/bin" \
+    "$HOME/.dotnet/tools" \
+    "$HOME/.local/share/swiftly/bin" \
     "$ANDROID_HOME/emulator" \
     "$ANDROID_HOME/platform-tools" \
     "$ANDROID_HOME/cmdline-tools/latest/bin"
@@ -70,6 +73,7 @@ if status is-interactive
     else
         zellij --new-session-with-layout default
     end
+    exit
 end
 
 # -----------------------------

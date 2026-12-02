@@ -41,6 +41,26 @@ if type -q serpl
     alias sr 'serpl'
 end
 
+if type -q lazysql
+    alias lsql 'lazysql'
+end
+
+if type -q jless
+    alias jl 'jless'
+end
+
+if type -q trip
+    alias tp 'trip'
+end
+
+if type -q gh-dash
+    alias ghd 'gh-dash'
+end
+
+if type -q glow
+    alias doc 'glow'
+end
+
 # Dev Tooling
 if type -q cargo
     alias c 'cargo'
