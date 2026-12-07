@@ -102,23 +102,27 @@ Prompt files:
 
 Simplified wrappers for converting, compressing, and clipping screen recordings and images:
 
-* **`vconv <input> [target_format_or_output]`**: Convert video (e.g., KDE Spectacle / Pipewire `.webm` screen recordings) to universal `.mp4` (`H.264`, `yuv420p`, `AAC`, `+faststart`), ensuring instant playback on Discord, WhatsApp, iOS, Android, and web players.
+* **`vconv [options] <input> [target_format_or_output]`**: Convert video (e.g., KDE Spectacle / Pipewire `.webm` or mobile screen recordings) to universal `.mp4` (`H.264`, `yuv420p`, `AAC`, `+faststart`), automatically padding odd dimensions to even sizes for H.264 compatibility and guarding against accidental overwrites or re-encoding already-compatible MP4s.
   ```sh
   vconv recording.webm          # produces recording.mp4 (universal H.264/AAC)
   vconv recording.webm mp4      # equivalent
+  vconv --fps 30 recording.webm # converts to 30 fps recording.mp4
   vconv video.mkv output.mp4    # container re-encode
   vconv video.mp4 webm          # converts to VP9/Opus
+  vconv -f recording.webm       # forces overwrite if recording.mp4 exists
   ```
 * **`vgif <video> [fps] [max_width] [output.gif]`**: Convert video to a high-quality, lightweight GIF using a two-pass palette algorithm (`palettegen` + `paletteuse`).
   ```sh
   vgif recording.webm           # produces recording.gif (15 fps, max 720px)
   vgif recording.mp4 20 1080    # 20 fps, max 1080px width
   ```
-* **`vcompress <video> [target_mb_or_crf] [output]`**: Compress videos targeting an upload limit (e.g. 25MB for Discord/WhatsApp attachments) or custom CRF rate.
+* **`vcompress [options] <video> [target_mb] [output]`**: Compress videos using 2-pass bitrate calculation targeting an upload limit (e.g., 25MB for Discord/WhatsApp) or constant quality (`--crf`), with odd-dimension padding, overwrite/already-compressed guards, optional `--max-height`, `--fps`, and `--fast` (1-pass) mode.
   ```sh
-  vcompress recording.mp4       # compresses targeting ~25MB (Discord/WhatsApp limit)
-  vcompress recording.webm 10   # calculates bitrate to fit ~10MB
-  vcompress video.mp4 28        # compresses with CRF 28
+  vcompress recording.mp4               # compresses targeting ~25MB (2-pass)
+  vcompress recording.webm 10           # calculates 2-pass bitrate to fit ~10MB
+  vcompress video.mp4 --crf 28          # compresses with explicit CRF 28
+  vcompress -r 720 --fps 30 video.mp4 10 # caps 720p, 30 fps, and targets ~10MB
+  vcompress -f video.mp4 10             # forces overwrite / re-compression
   ```
 * **`vtrim <video> <start> <end> [output]`**: Quick video clipping without quality degradation. Accepts `HH:MM:SS`, `MM:SS`, or raw seconds.
   ```sh

@@ -5,19 +5,19 @@ function vgif --description 'Convert video to high quality optimized GIF (two-pa
     end
 
     if test (count $argv) -lt 1
-        echo "UsageUsage: vgif <video-file> [fps] [maxmax-widthwidth] [outputoutput-filefile.gif]"
+        echo "Usage: vgif <video-file> [fps] [max-width] [output-file.gif]"
         echo ""
-        echo "ExamplesExamples:"
-        echo "  vgif recordingrecording.webm              -> recordingrecording.gif (15 fps, max 720px)"
-        echo "  vgif recordingrecording.mp4 20            -> recordingrecording.gif atat 20 fps"
-        echo "  vgif recordingrecording.mp4 15 1080       -> recordingrecording.gif atat 15 fps andand max 1080px widthwidth"
-        echo "  vgif video.webm 15 720 demo.gif    -> custom demo.gif"
+        echo "Examples:"
+        echo "  vgif recording.webm              -> recording.gif (15 fps, max 720px)"
+        echo "  vgif recording.mp4 20            -> recording.gif at 20 fps"
+        echo "  vgif recording.mp4 15 1080       -> recording.gif at 15 fps and max 1080px width"
+        echo "  vgif video.webm 15 720 demo.gif  -> custom demo.gif"
         return 0
     end
 
     set -l input $argv[1]
     if not test -f "$input"
-        echo "vgif: FileFile '$input' notnot foundfound."
+        echo "vgif: File '$input' not found."
         return 1
     end
 
@@ -37,7 +37,7 @@ function vgif --description 'Convert video to high quality optimized GIF (two-pa
         set output $argv[4]
     end
 
-    echo "==> Generating optimizedGenerating optimized GIF("$fps" fps, max "$scale"px): $input -> $output"
+    echo "==> Generating optimized GIF ("$fps" fps, max "$scale"px): $input -> $output"
     set -l orig_size (command du -h "$input" | cut -f1 | string trim)
 
     ffmpeg -hide_banner -loglevel warning -stats -i "$input" \
@@ -47,11 +47,11 @@ function vgif --description 'Convert video to high quality optimized GIF (two-pa
     if test $status -eq 0
         set -l new_size (command du -h "$output" | cut -f1 | string trim)
         echo ""
-        echo "✔ GIF successfullysuccessfully generatedgenerated!"
-        echo "  SourceSource : $input ($orig_size)"
-        echo "  Output Output : $output ($new_size)"
+        echo "✔ GIF successfully generated!"
+        echo "  Source : $input ($orig_size)"
+        echo "  Output : $output ($new_size)"
     else
-        echo "❌ ErrorError generatinggenerating GIF."
+        echo "❌ Error generating GIF."
         return 1
     end
 end
