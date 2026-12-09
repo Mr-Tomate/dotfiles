@@ -20,8 +20,7 @@ This setup includes:
 - autosave and auto-format
 - LSP hints, diagnostics, signature help, and completion
 - battery-included Deno setup (`deno-lsp` + `deno fmt`) for TypeScript and JavaScript
-- language setup for Go, Rust, Python, PHP (Phpactor), Ruby, TypeScript/JavaScript/JSX/TSX, HTML/CSS/SCSS, JSON, Lua, Clojure, Java, Kotlin, Zig, Elixir, and Bash
-- practical keybindings for daily editing
+- language setup for Go, Rust, Python, Ruby, TypeScript/JavaScript/JSX/TSX, HTML/CSS/SCSS, JSON, Clojure, Java, Kotlin, Zig, Elixir, and Bash- practical keybindings for daily editing
 
 ---
 
@@ -161,19 +160,19 @@ The Catppuccin variants inherit from `catppuccin_mocha` and keep the same dark b
 
 ## Language support
 
+The language servers for the core languages are installed by `mise` (see `mise.toml` at the repo root). The newer JVM, BEAM, Zig, Gleam, C#, Swift and SQL servers expect their own toolchains on PATH.
+
 | Language | LSP | Formatter | Notes |
 | --- | --- | --- | --- |
 | Go | `gopls` | `goimports` | extra hints and analyses enabled |
 | Rust | `rust-analyzer` | `rustfmt` | `clippy` checks, rich inlay hints |
 | Python | `basedpyright`, `ruff` | `ruff format` | explicit LSP setup in `languages.toml` |
-| PHP | `phpactor` | `phpactor` | configured with `language-server` command |
-| Ruby | `ruby-lsp`, `solargraph` | LSP format (`rubocop`) | modern Shopify `ruby-lsp` integration |
+| Ruby | `ruby-lsp` | LSP format | modern Shopify `ruby-lsp` integration |
 | JavaScript / TypeScript | `deno-lsp` | `deno fmt` | native Deno LSP with rich inlay hints & linting |
 | JSX / TSX | `deno-lsp`, `tailwindcss-ls` | `deno fmt` | full Deno + Tailwind CSS support |
 | HTML | `vscode-html-language-server`, `tailwindcss-ls` | `deno fmt` | template and class completion |
 | CSS / SCSS | `vscode-css-language-server`, `tailwindcss-ls` | `deno fmt` | style linting and utility completion |
 | JSON | `vscode-json-language-server` | `deno fmt` | schema validation and auto-format |
-| Lua | `lua-language-server` | `stylua` | simple and reliable setup |
 | Clojure | `clojure-lsp` | `clojure-lsp` (`cljfmt`) | full LSP support with diagnostics, refactoring, and formatting |
 | Java | `jdtls` | `google-java-format` | Eclipse JDTLS with Lombok and Google Java Style |
 | Kotlin | `kotlin-language-server` | `ktlint` | diagnostics, autocompletion, and ktlint formatting |
@@ -194,16 +193,9 @@ The Catppuccin variants inherit from `catppuccin_mocha` and keep the same dark b
 - `tailwindcss-language-server` attached to JSX and TSX
 - `deno fmt -` used as the fast, built-in formatter
 
-### PHP (Phpactor)
-
-- `phpactor` configured as the primary LSP (`phpactor language-server`)
-- auto-format on save enabled
-- standalone binary installed in `~/.local/bin/phpactor`
-
 ### Ruby
 
 - `ruby-lsp` enabled as primary language server
-- `solargraph` fallback available
 - automatic formatting using project RuboCop through `ruby-lsp`
 
 ### HTML / CSS / SCSS
@@ -233,11 +225,6 @@ The Catppuccin variants inherit from `catppuccin_mocha` and keep the same dark b
 - `ruff format -` as formatter
 - `typeCheckingMode = \"standard\"`
 - `autoImportCompletions = true`
-
-### Lua
-
-- `lua-language-server` enabled
-- `stylua -` used as formatter
 
 ### Clojure
 

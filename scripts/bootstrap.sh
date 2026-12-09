@@ -108,28 +108,16 @@ cd "$REPO_DIR"
 mise install -y
 mise reshim
 
-# 4. Install standalone tools (Phpactor)
-log_step "4. Checking standalone tools (Phpactor for PHP)"
-if command -v phpactor >/dev/null 2>&1; then
-    log_success "phpactor is already available: $(command -v phpactor)"
-else
-    log_info "Downloading phpactor.phar into ~/.local/bin/phpactor..."
-    mkdir -p "$HOME/.local/bin"
-    curl -fsSL -o "$HOME/.local/bin/phpactor" https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar
-    chmod +x "$HOME/.local/bin/phpactor"
-    log_success "phpactor installed successfully."
-fi
-
-# 5. Deploy configurations into ~/.config
+# 4. Deploy configurations into ~/.config
 if [ "$SKIP_CONFIG" -eq 0 ]; then
-    log_step "5. Installing configurations into ~/.config"
+    log_step "4. Installing configurations into ~/.config"
     sh "$REPO_DIR/scripts/install.sh"
 else
     log_info "Skipping ~/.config installation (--no-config specified)"
 fi
 
-# 6. Final diagnostic check
-log_step "6. Running environment health check"
+# 5. Final diagnostic check
+log_step "5. Running environment health check"
 sh "$REPO_DIR/scripts/doctor.sh"
 
 log_banner "Bootstrap finished successfully!"

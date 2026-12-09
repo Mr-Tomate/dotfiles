@@ -1,4 +1,7 @@
 # mise.toml - System-agnostic tool definitions for dotfiles
+# Rule: mise installs only what the configs manage — the tools Helix
+# references in helix/languages.toml, the CLIs Fish aliases use,
+# and the two TUI tools actually used (lazydocker, dust).
 # Learn more: https://mise.jdx.dev/
 
 [tools]
@@ -6,34 +9,35 @@
 helix = "latest"
 zellij = "latest"
 
-# CLI Navigation & Productive Aliases
+# CLI Navigation & Aliases (used by fish/conf.d/aliases.fish)
 eza = "latest"
 fzf = "latest"
 fd = "latest"
 bat = "latest"
 zoxide = "latest"
+ripgrep = "latest"
 
-# Modern TUI Suite
-lazygit = "latest"
-delta = "latest"
-yazi = "latest"
-bottom = "latest"
+# TUI tools actually used
 dust = "latest"
-"aqua:yassinebridi/serpl" = "latest"
-xh = "latest"
 lazydocker = "latest"
 glow = "latest"
 
-# Documentation & Book Publishing
-mdbook = "latest"
-
-# Language Runtimes
+# Language runtimes (required by the language servers below)
 deno = "latest"
 node = "latest"
+go = "latest"
+rust = { version = "latest", components = "clippy,rustfmt" }
+rust-analyzer = "latest"
+python = "latest"
+ruby = "latest"
+uv = "latest"
 
-# Formatters & Language Servers
-stylua = "latest"
+# Formatters & Language Servers (everything helix/languages.toml references)
 ruff = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"go:golang.org/x/tools/cmd/goimports" = "latest"
+"pipx:basedpyright" = "latest"
+"gem:ruby-lsp" = "latest"
 "npm:vscode-langservers-extracted" = "latest"
 "npm:@tailwindcss/language-server" = "latest"
 "github:clojure-lsp/clojure-lsp" = "latest"

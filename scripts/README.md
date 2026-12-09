@@ -12,7 +12,7 @@ scripts/
 │   └── common.sh         # Shared utilities (paths, colors, logging, version resolution, OS detection)
 ├── bootstrap.sh          # System-agnostic setup & dependency installer
 ├── diff.sh               # Live ~/.config ↔ repo comparison
-├── doctor.sh             # Comprehensive 47-point environment health check
+├── doctor.sh             # Comprehensive 36-point environment health check
 ├── test.sh               # Integration & smoke test suite (syntax, binary execution, Fish aliases)
 ├── install.sh            # Copies or symlinks configs into ~/.config
 └── sync-from-config.sh   # Sinks changes from ~/.config back into repo
@@ -51,11 +51,11 @@ Performs an exhaustive health check covering:
 - Repository integrity
 - Core binaries (Helix, Fish, Zellij, Alacritty, Git)
 - CLI helpers (eza, fzf, fd, bat, zoxide, sudo)
-- Modern TUI suite (lazygit, delta, yazi, bottom, dust, serpl, xh, lazydocker)
+- TUI tools actually used (dust, lazydocker)
 - Media processing tools (FFmpeg, FFprobe, ImageMagick)
 - Helix Language Servers & Formatters
 - Target directories in `~/.config`
-- Syntax validation for TOML, KDL, and 22 Fish functions + 7 completions
+- Syntax validation for TOML, KDL, and 21 Fish functions + 4 completions
 
 Options:
 - `-v`, `--version`: Executes each binary live, parses its output, and shows the version string (e.g. `(v25.07.1)`). Fails if execution errors.
@@ -108,9 +108,8 @@ Automates setup on a virgin machine:
 1. Detects or installs `mise` (`mise.toml`).
 2. Installs OS-level libraries via distro package manager (`dnf`, `apt`, `pacman`, `zypper`, `brew`).
 3. Installs userland tools, TUIs, and LSPs via `mise install`.
-4. Installs Phpactor into `~/.local/bin/phpactor`.
-5. Installs configurations into `~/.config`.
-6. Runs `scripts/doctor.sh` to produce a final report.
+4. Installs configurations into `~/.config`.
+5. Runs `scripts/doctor.sh` to produce a final report.
 
 ```sh
 bash scripts/bootstrap.sh

@@ -133,23 +133,14 @@ test_exec_bin fd "fd (directory search)" 0
 test_exec_bin bat "bat (preview pager)" 0
 test_exec_bin zoxide "zoxide (directory jump)" 0
 
-test_exec_bin lazygit "lazygit (git TUI)" 1
-test_exec_bin delta "delta (diff pager)" 1
-test_exec_bin yazi "yazi (file manager TUI)" 1
-test_exec_bin btm "bottom (system monitor)" 1
 test_exec_bin dust "dust (disk analyzer)" 1
-test_exec_bin serpl "serpl (search & replace)" 1
-test_exec_bin xh "xh (HTTP client)" 1
 test_exec_bin lazydocker "lazydocker (docker TUI)" 1
 
 test_exec_bin deno "deno (TS/JS LSP)" 1
-test_exec_bin phpactor "phpactor (PHP LSP)" 1
 test_exec_bin ruby-lsp "ruby-lsp (Ruby LSP)" 1
 test_exec_bin gopls "gopls (Go LSP)" 1
 test_exec_bin rust-analyzer "rust-analyzer (Rust LSP)" 1
 test_exec_bin ruff "ruff (Python formatter/LSP)" 1
-test_exec_bin lua-language-server "lua-ls (Lua LSP)" 1
-test_exec_bin stylua "stylua (Lua formatter)" 1
 
 # 3. Fish Aliases & Integration Smoke Tests
 log_step "Step 3: Fish Shell Aliases & Function Integration Tests"
@@ -200,6 +191,11 @@ if command -v fish >/dev/null 2>&1; then
     test_fish_alias la eza false; or set fail_count (math $fail_count + 1)
     test_fish_alias lt eza false; or set fail_count (math $fail_count + 1)
     test_fish_alias tree eza false; or set fail_count (math $fail_count + 1)
+    test_fish_alias ls eza false; or set fail_count (math $fail_count + 1)
+    test_fish_alias ll eza false; or set fail_count (math $fail_count + 1)
+    test_fish_alias cat bat false; or set fail_count (math $fail_count + 1)
+    test_fish_alias grep rg false; or set fail_count (math $fail_count + 1)
+    test_fish_alias find fd false; or set fail_count (math $fail_count + 1)
 
     # Test git aliases
     test_fish_alias g git true; or set fail_count (math $fail_count + 1)
@@ -216,10 +212,8 @@ if command -v fish >/dev/null 2>&1; then
     test_fish_alias gpl git false; or set fail_count (math $fail_count + 1)
 
     # Test TUI aliases
-    test_fish_alias lg lazygit true; or set fail_count (math $fail_count + 1)
     test_fish_alias du dust true; or set fail_count (math $fail_count + 1)
     test_fish_alias ld lazydocker true; or set fail_count (math $fail_count + 1)
-    test_fish_alias sr serpl true; or set fail_count (math $fail_count + 1)
 
     # Test Dev Tooling aliases
     test_fish_alias c cargo true; or set fail_count (math $fail_count + 1)

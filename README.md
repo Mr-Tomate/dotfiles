@@ -33,7 +33,7 @@ The goal is to keep everything:
 
 Each tool has its own focused README:
 
-- [`helix/README.md`](helix/README.md) — editor config, themes, language tooling, Deno LSP, Phpactor, Ruby LSP
+- [`helix/README.md`](helix/README.md) — editor config, themes, language tooling, Deno LSP, Ruby LSP
 - [`fish/README.md`](fish/README.md) — shell behavior, prompt, aliases, functions, media helpers (`vconv`, `vgif`, etc.)
 - [`zellij/README.md`](zellij/README.md) — layout, mode flow, keybind strategy, discrete UI
 - [`alacritty/README.md`](alacritty/README.md) — terminal appearance, font, padding, and shortcuts
@@ -62,14 +62,9 @@ Each tool has its own focused README:
 └── zellij/
 ```
 
-## Modern TUI Suite (Defined in `mise.toml`)
+## TUI Tools (Defined in `mise.toml`)
 
-- **Git & Diffs**: `lazygit` (interactive Git TUI), `delta` (syntax-highlighted diff pager)
-- **File Manager**: `yazi` (high-performance async terminal file manager with auto-cd wrapper `y`)
-- **System Monitoring**: `bottom` (`btm` — ultra-fast, minimal resource dashboard)
 - **Disk Analysis**: `dust` (instant graphical disk usage tree)
-- **Search & Replace**: `serpl` (interactive multi-file regex search & replace TUI)
-- **API & Networking**: `xh` (modern, friendly, colorized HTTP client)
 - **Containers**: `lazydocker` (terminal UI for Docker/Podman containers)
 
 ## Quick Start / First-Time Setup
@@ -101,16 +96,15 @@ The installer automatically:
 3. Detects or installs `mise` (Universal Tool Manager).
 4. Installs OS-level libraries (`alacritty`, `fish`, `ffmpeg`, `imagemagick`).
 5. Installs userland tools via `mise` (`helix`, `zellij`, `eza`, `fzf`, `bat`, `fd`, `zoxide`, `deno`, TUI tools, LSPs).
-6. Sets up standalone tools like `phpactor`.
-7. Links or copies configurations into `~/.config`.
-8. Runs a full diagnostic report (`dotfiles doctor`).
+6. Links or copies configurations into `~/.config`.
+7. Runs a full diagnostic report (`dotfiles doctor`).
 
 ## Management CLI (`dotfiles`)
 
 Once installed, the `dotfiles` command is accessible from any terminal directory:
 
 ```sh
-dotfiles doctor         # Exhaustive 47-point environment health check (fast PATH check)
+dotfiles doctor         # Exhaustive 36-point environment health check (fast PATH check)
 dotfiles doctor -v      # Live execution & version check for all binaries
 dotfiles test           # Smoke & integration tests (syntax, binaries, Fish aliases)
 dotfiles diff           # Inspect colorized differences (~/.config ↔ repo)

@@ -1,2 +1,4 @@
 .DS_Store
-book/
+fish/fish_variables
+zellij/*.bak
+zellij/*.pre-minimal-backup

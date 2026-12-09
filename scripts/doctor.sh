@@ -94,13 +94,7 @@ check_bin zoxide "zoxide (directory jump)"
 check_bin sudo "sudo (privilege elevation)" 1
 
 log_step "Modern TUI Suite"
-check_bin lazygit "lazygit (git TUI)" 1
-check_bin delta "delta (diff pager)" 1
-check_bin yazi "yazi (file manager TUI)" 1
-check_bin btm "bottom (system monitor)" 1
 check_bin dust "dust (disk analyzer)" 1
-check_bin serpl "serpl (search & replace TUI)" 1
-check_bin xh "xh (HTTP/API client)" 1
 check_bin lazydocker "lazydocker (docker TUI)" 1
 
 log_step "Media Tools (Fish Wrappers)"
@@ -110,18 +104,13 @@ check_bin magick "imagemagick (image convert)"
 
 log_step "Helix Language Servers & Formatters"
 check_bin deno "deno (TS/JS LSP & formatter)"
-check_bin phpactor "phpactor (PHP LSP)"
 check_bin ruby-lsp "ruby-lsp (Ruby LSP)"
-check_bin solargraph "solargraph (Ruby fallback)" 1
-check_bin rubocop "rubocop (Ruby linter)" 1
 check_bin gopls "gopls (Go LSP)" 1
 check_bin goimports "goimports (Go formatter)" 1
 check_bin rust-analyzer "rust-analyzer (Rust LSP)" 1
 check_bin rustfmt "rustfmt (Rust formatter)" 1
 check_bin basedpyright-langserver "basedpyright (Python LSP)" 1
 check_bin ruff "ruff (Python formatter/LSP)" 1
-check_bin lua-language-server "lua-language-server (Lua LSP)" 1
-check_bin stylua "stylua (Lua formatter)" 1
 check_bin tailwindcss-language-server "tailwindcss-ls (Tailwind)" 1
 check_bin vscode-html-language-server "vscode-html-ls (HTML)" 1
 check_bin vscode-css-language-server "vscode-css-ls (CSS/SCSS)" 1

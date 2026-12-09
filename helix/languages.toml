@@ -52,26 +52,10 @@ formatter = { command = "ruff", args = ["format", "-"] }
 language-servers = ["basedpyright", "ruff"]
 
 # -----------------------------------------------------------------------------
-# PHP (Phpactor)
-# -----------------------------------------------------------------------------
-[language-server.phpactor]
-command = "phpactor"
-args = ["language-server"]
-
-[[language]]
-name = "php"
-auto-format = true
-language-servers = ["phpactor"]
-
-# -----------------------------------------------------------------------------
 # Ruby
 # -----------------------------------------------------------------------------
 [language-server.ruby-lsp]
 command = "ruby-lsp"
-
-[language-server.solargraph]
-command = "solargraph"
-args = ["stdio"]
 
 [[language]]
 name = "ruby"
@@ -161,7 +145,7 @@ formatter = { command = "deno", args = ["fmt", "--ext", "scss", "-"] }
 language-servers = ["vscode-css-language-server", "tailwindcss-ls"]
 
 # -----------------------------------------------------------------------------
-# Data formats & Scripting (JSON / Lua)
+# Data formats (JSON / YAML)
 # -----------------------------------------------------------------------------
 [language-server.vscode-json-language-server]
 command = "vscode-json-language-server"
@@ -198,12 +182,6 @@ name = "yaml"
 auto-format = true
 formatter = { command = "deno", args = ["fmt", "--ext", "yaml", "-"] }
 language-servers = ["yaml-language-server"]
-
-[[language]]
-name = "lua"
-auto-format = true
-formatter = { command = "stylua", args = ["-"] }
-language-servers = ["lua-language-server"]
 
 # -----------------------------------------------------------------------------
 # Clojure

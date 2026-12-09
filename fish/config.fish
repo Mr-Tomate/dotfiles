@@ -5,12 +5,7 @@
 # Environment
 # -----------------------------
 set -gx SYSTEMD_PAGER ""
-set -gx EDITOR "/usr/bin/nvim"
-set -Ux ADB_MDNS 0
-
-# Android SDK
-set -gx ANDROID_HOME "$HOME/Android/Sdk"
-set -gx NDK_HOME "$ANDROID_HOME/ndk/26.1.10909125"
+set -gx EDITOR "hx"
 
 # -----------------------------
 # PATH
@@ -21,23 +16,7 @@ fish_add_path --move --path \
     "$HOME/.cargo/bin" \
     "$HOME/go/bin" \
     "$HOME/.dotnet/tools" \
-    "$HOME/.local/share/swiftly/bin" \
-    "$ANDROID_HOME/emulator" \
-    "$ANDROID_HOME/platform-tools" \
-    "$ANDROID_HOME/cmdline-tools/latest/bin"
-
-# -----------------------------
-# Optional compatibility loader
-# -----------------------------
-# Loads plain shell snippets from ~/.bashrc.d when they are compatible with Fish.
-if test -d ~/.bashrc.d
-    for rc in ~/.bashrc.d/*
-        if test -f "$rc"
-            source "$rc"
-        end
-    end
-end
-set -e rc
+    "$HOME/.local/share/swiftly/bin"
 
 # -----------------------------
 # Tool initialization
@@ -74,24 +53,4 @@ if status is-interactive
         zellij --new-session-with-layout default
     end
     exit
-end
-
-# -----------------------------
-# Aliases
-# -----------------------------
-if type -q eza
-    alias ls 'eza --icons --group-directories-first'
-    alias ll 'eza -l --icons --git'
-end
-
-if type -q bat
-    alias cat 'bat'
-end
-
-if type -q rg
-    alias grep 'rg'
-end
-
-if type -q fd
-    alias find 'fd'
 end

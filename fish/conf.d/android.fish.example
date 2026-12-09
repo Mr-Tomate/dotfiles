@@ -1,0 +1,13 @@
+# fish/conf.d/android.fish.example - Optional Android SDK setup (NOT loaded)
+# Copy to fish/conf.d/android.fish (without .example) to enable it.
+# Kept out of the default config: Android is a personal stack, not part
+# of the core terminal-only environment.
+
+set -gx ANDROID_HOME "$HOME/Android/Sdk"
+set -gx NDK_HOME "$ANDROID_HOME/ndk/26.1.10909125"
+set -Ux ADB_MDNS 0
+
+fish_add_path --move --path \
+    "$ANDROID_HOME/emulator" \
+    "$ANDROID_HOME/platform-tools" \
+    "$ANDROID_HOME/cmdline-tools/latest/bin"

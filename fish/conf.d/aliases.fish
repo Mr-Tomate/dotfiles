@@ -1,5 +1,24 @@
 # ~/.config/fish/conf.d/aliases.fish
 # Practical aliases loaded automatically by Fish
+# All aliases live here (moved from config.fish so there is one place for them).
+
+# Core aliases
+if type -q eza
+    alias ls 'eza --icons --group-directories-first'
+    alias ll 'eza -l --icons --git'
+end
+
+if type -q bat
+    alias cat 'bat'
+end
+
+if type -q rg
+    alias grep 'rg'
+end
+
+if type -q fd
+    alias find 'fd'
+end
 
 # Navigation & Directory Listing
 if type -q eza
@@ -24,21 +43,14 @@ if type -q git
     alias gpl 'git pull'
 end
 
-# Modern TUI Suite Aliases
-if type -q lazygit
-    alias lg 'lazygit'
-end
-
+# TUI Aliases (only the tools actually used)
 if type -q dust
+    # Shadows the system du on purpose: dust is the disk usage tool used here.
     alias du 'dust'
 end
 
 if type -q lazydocker
     alias ld 'lazydocker'
-end
-
-if type -q serpl
-    alias sr 'serpl'
 end
 
 if type -q lazysql
